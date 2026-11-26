@@ -1,0 +1,5 @@
+# 로컬 미리보기 설정
+.claude/
+
+# 사이트에서 쓰지 않는 원본 이미지 (배경을 지운 character-run-cutout.png를 사용)
+images/character-run.png

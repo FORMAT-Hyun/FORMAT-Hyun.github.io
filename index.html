@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FORMAT_hyun</title>
-<meta name="description" content="FORMAT_hyun, a student developer who loves games.">
+<meta name="description" content="게임을 좋아하는 학생 개발자 FORMAT_hyun의 소개 페이지">
 <link rel="icon" href="images/character.webp" type="image/webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <style>
@@ -92,6 +92,12 @@
   nav ul { display: flex; gap: 18px; list-style: none; }
   nav ul a { font-family: var(--pixel); color: var(--muted); font-size: 13px; transition: color .2s; }
   nav ul a:hover { color: var(--mint); }
+  .lang { display: flex; border: 2px solid var(--line); flex-shrink: 0; }
+  .lang button { font-family: var(--pixel); font-size: 12px; color: var(--muted); padding: 4px 10px; }
+  .lang button + button { border-left: 2px solid var(--line); }
+  .lang button:hover { color: var(--mint); }
+  .lang button[aria-pressed="true"] { background: var(--mint); color: #062420; font-weight: 700; }
+  .lang button:focus-visible { outline: 2px dashed var(--mint); outline-offset: 2px; }
 
   .exp {
     position: sticky; top: 51px; z-index: 19;
@@ -143,7 +149,7 @@
   .hello { font-size: 20px; margin-bottom: 10px; }
   .name {
     font-family: var(--pixel);
-    font-size: clamp(38px, 8vw, 66px);
+    font-size: clamp(38px, 6.5vw, 66px);
     line-height: 1.1;
     text-shadow: 4px 4px 0 #04463a;
     word-break: break-all;
@@ -153,6 +159,8 @@
     background: var(--mint); margin-left: 6px; vertical-align: -0.05em;
     animation: blink 1s steps(1) infinite;
   }
+  .name-suffix { display: inline-block; white-space: nowrap; font-size: 20px; font-weight: normal; text-shadow: none; margin-left: 8px; }
+  html[lang="en"] .name-suffix { font-size: inherit; margin-left: 0; }
   .tagline { font-size: 19px; color: var(--muted); margin-top: 14px; }
   .hero-buttons { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
 
@@ -323,6 +331,7 @@
     .hero { padding-top: 40px; flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
     .avatar { width: 160px; height: 160px; }
     .name { font-size: 30px; }
+    .name-suffix { font-size: 17px; margin-left: 5px; }
     .status { grid-template-columns: 1fr; }
     .quest { grid-template-columns: 1fr auto; }
     .quest-no { grid-column: 1 / -1; }
@@ -337,24 +346,28 @@
 <body id="top" class="locked">
 
 <!-- ───────── Start screen ───────── -->
-<div id="start" role="dialog" aria-label="Start screen">
-  <img src="images/character.webp" alt="FORMAT_hyun character">
+<div id="start" role="dialog" aria-label="시작 화면" data-i18n-aria="start.aria">
+  <img src="images/character.webp" alt="FORMAT_hyun 캐릭터" data-i18n-alt="start.alt">
   <div class="title">FORMAT_hyun</div>
-  <div class="sub">A student developer who loves games</div>
-  <button class="press" id="pressStart">▶ Enter</button>
-  <div class="hint">Click or press any key</div>
+  <div class="sub" data-i18n="start.sub">게임을 좋아하는 학생 개발자</div>
+  <button class="press" id="pressStart" data-i18n="start.enter">▶ 들어가기</button>
+  <div class="hint" data-i18n="start.hint">클릭하거나 아무 키나 누르세요</div>
 </div>
 
-<!-- ───────── HUD ───────── -->
+<!-- ───────── Top bar ───────── -->
 <nav>
   <a href="#top" class="logo">FORMAT_hyun</a>
   <ul>
-    <li><a href="#status">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#quest">Story</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#status" data-i18n="nav.about">소개</a></li>
+    <li><a href="#skills" data-i18n="nav.skills">기술</a></li>
+    <li><a href="#quest" data-i18n="nav.story">입문기</a></li>
+    <li><a href="#projects" data-i18n="nav.projects">작업물</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">연락</a></li>
   </ul>
+  <div class="lang" role="group" aria-label="Language / 언어">
+    <button type="button" data-lang="ko" lang="ko">한국어</button>
+    <button type="button" data-lang="en" lang="en">EN</button>
+  </div>
 </nav>
 <div class="exp" aria-hidden="true">
   <span class="exp-label" id="expLabel">0%</span>
@@ -366,43 +379,43 @@
   <!-- Hero -->
   <section class="hero">
     <div class="hero-text">
-      <p class="hello">Hi, I'm</p>
-      <h1 class="name">FORMAT_hyun<span class="cursor"></span></h1>
-      <p class="tagline">A student developer who loves games.</p>
+      <p class="hello" data-i18n="hero.hello">안녕하세요, 저는</p>
+      <h1 class="name">FORMAT_hyun<span class="name-suffix"><span data-i18n="hero.suffix">이에요</span><span class="cursor"></span></span></h1>
+      <p class="tagline" data-i18n="hero.tagline">게임을 좋아하는 학생 개발자예요.</p>
       <div class="hero-buttons">
-        <a class="btn primary" href="#projects">▶ See my projects</a>
-        <a class="btn" href="#contact">Contact me</a>
+        <a class="btn primary" href="#projects" data-i18n="hero.projects">▶ 작업물 보기</a>
+        <a class="btn" href="#contact" data-i18n="hero.contact">연락하기</a>
       </div>
     </div>
     <div class="avatar-wrap">
-      <button class="avatar-btn" id="avatarBtn" aria-label="Make the character jump">
-        <img class="avatar" src="images/character.webp" alt="FORMAT_hyun character: a mint square face and a green #38 shirt">
+      <button class="avatar-btn" id="avatarBtn" aria-label="캐릭터 점프시키기" data-i18n-aria="hero.avatarAria">
+        <img class="avatar" src="images/character.webp" alt="FORMAT_hyun 캐릭터: 민트색 네모 얼굴에 38번 초록 티셔츠" data-i18n-alt="hero.avatarAlt">
       </button>
-      <span class="avatar-hint">▲ Tap me!</span>
+      <span class="avatar-hint" data-i18n="hero.hint">▲ 눌러 보세요!</span>
     </div>
   </section>
 
   <!-- About -->
   <section id="status">
     <p class="stage">ABOUT</p>
-    <h2>About me</h2>
+    <h2 data-i18n="about.h2">소개</h2>
     <div class="status">
       <div class="box">
         <table class="status-table">
-          <tr><th>Name</th><td><strong>FORMAT_hyun</strong></td></tr>
-          <tr><th>In a line</th><td>Student developer who loves games</td></tr>
-          <tr><th>Main tool</th><td>GameMaker (since 7th grade)</td></tr>
-          <tr><th>Favorite color</th><td><span class="mint-chip"></span>Mint</td></tr>
-          <tr><th>Started coding</th><td>1st grade, with Entry</td></tr>
+          <tr><th data-i18n="about.name">이름</th><td><strong>FORMAT_hyun</strong></td></tr>
+          <tr><th data-i18n="about.line">한 줄 소개</th><td data-i18n="about.lineVal">게임을 좋아하는 학생 개발자</td></tr>
+          <tr><th data-i18n="about.tool">주로 쓰는 툴</th><td data-i18n="about.toolVal">GameMaker (중1부터)</td></tr>
+          <tr><th data-i18n="about.color">좋아하는 색</th><td><span class="mint-chip"></span><span data-i18n="about.colorVal">민트색</span></td></tr>
+          <tr><th data-i18n="about.start">코딩 시작</th><td data-i18n="about.startVal">초등학교 1학년, 엔트리</td></tr>
         </table>
       </div>
       <div class="box">
-        <p class="inv-title">Interests</p>
+        <p class="inv-title" data-i18n="about.interests">관심사</p>
         <div class="inventory">
-          <div class="slot"><img class="icon" src="images/icons/make.svg" alt=""><div class="title">Making games</div><div class="desc">Turning ideas into play</div></div>
-          <div class="slot"><img class="icon" src="images/icons/play.svg" alt=""><div class="title">Playing games</div><div class="desc">As much as I make them</div></div>
-          <div class="slot"><img class="icon" src="images/icons/computer.svg" alt=""><div class="title">Computers</div><div class="desc">Tinkering and exploring</div></div>
-          <div class="slot"><img class="icon" src="images/icons/vibe.svg" alt=""><div class="title">Vibe coding</div><div class="desc">Building fast with AI</div></div>
+          <div class="slot"><img class="icon" src="images/icons/make.svg" alt=""><div class="title" data-i18n="int.make">게임 만들기</div><div class="desc" data-i18n="int.makeD">상상을 플레이 가능하게</div></div>
+          <div class="slot"><img class="icon" src="images/icons/play.svg" alt=""><div class="title" data-i18n="int.play">게임 하기</div><div class="desc" data-i18n="int.playD">만드는 만큼 즐기기</div></div>
+          <div class="slot"><img class="icon" src="images/icons/computer.svg" alt=""><div class="title" data-i18n="int.pc">컴퓨터</div><div class="desc" data-i18n="int.pcD">만지고 알아보기</div></div>
+          <div class="slot"><img class="icon" src="images/icons/vibe.svg" alt=""><div class="title" data-i18n="int.vibe">바이브 코딩</div><div class="desc" data-i18n="int.vibeD">AI와 빠르게 만들기</div></div>
         </div>
       </div>
     </div>
@@ -411,23 +424,23 @@
   <!-- Skills -->
   <section id="skills">
     <p class="stage">SKILLS</p>
-    <h2>Skills</h2>
+    <h2 data-i18n="skills.h2">기술</h2>
     <div class="skills">
       <div class="box">
         <div class="skill-head">
           <span class="skill-name">GameMaker</span>
-          <span class="skill-level">Intermediate</span>
+          <span class="skill-level" data-i18n="skills.gmLevel">중수</span>
         </div>
         <div class="bar"><span style="--c: var(--mint)" data-width="65%"></span></div>
-        <p class="skill-note">My main tool since 7th grade. I can build a whole game on my own, start to finish.</p>
+        <p class="skill-note" data-i18n="skills.gmNote">중학교 1학년 때부터 써 온 주력 툴. 혼자서 게임 하나를 처음부터 끝까지 만들 수 있어요.</p>
       </div>
       <div class="box">
         <div class="skill-head">
           <span class="skill-name">Godot</span>
-          <span class="skill-level">Learning</span>
+          <span class="skill-level" data-i18n="skills.godotLevel">배우는 중</span>
         </div>
         <div class="bar"><span style="--c: var(--blue)" data-width="25%"></span></div>
-        <p class="skill-note">I'm learning it right now.</p>
+        <p class="skill-note" data-i18n="skills.godotNote">지금 열심히 배우고 있어요.</p>
       </div>
     </div>
   </section>
@@ -435,33 +448,33 @@
   <!-- Story -->
   <section id="quest">
     <p class="stage">STORY</p>
-    <h2>How I got into coding</h2>
+    <h2 data-i18n="story.h2">코딩 입문기</h2>
     <div class="box story">
-      <p>I started coding in <strong>1st grade</strong>.
-      I tried <strong>Entry</strong> programming in an after-school class, and it was so much fun.
-      I kept making things ever since, and…
-      <span class="quote">"…now look where I've ended up."</span></p>
+      <p data-i18n-html="story.body">제가 코딩을 시작한 건 <strong>초등학교 1학년</strong> 때예요.
+      방과 후 수업으로 <strong>엔트리</strong> 프로그래밍을 처음 해 봤는데, 그게 너무 재밌었어요.
+      그때부터 계속 이것저것 만들다 보니…
+      <span class="quote">"이 지경까지 와 버렸습니다."</span></p>
     </div>
     <ol class="quests">
       <li class="quest clear">
-        <span class="quest-no">1st grade</span>
-        <div><div class="quest-title">Entry after-school class</div><div class="quest-desc">Tried coding for the first time and loved it.</div></div>
-        <span class="badge">Done</span>
+        <span class="quest-no" data-i18n="q1.no">초등학교 1학년</span>
+        <div><div class="quest-title" data-i18n="q1.t">엔트리 방과 후 수업</div><div class="quest-desc" data-i18n="q1.d">방과 후 수업에서 처음 코딩을 해 봤는데 너무 재밌었어요.</div></div>
+        <span class="badge" data-i18n="badge.done">완료</span>
       </li>
       <li class="quest clear">
-        <span class="quest-no">7th grade</span>
-        <div><div class="quest-title">Making games with GameMaker</div><div class="quest-desc">Started making my own games. Built RSP Sim, a rock-paper-scissors simulator, and I'm now at an intermediate level.</div></div>
-        <span class="badge">Done</span>
+        <span class="quest-no" data-i18n="q2.no">중학교 1학년</span>
+        <div><div class="quest-title" data-i18n="q2.t">GameMaker로 게임 만들기</div><div class="quest-desc" data-i18n="q2.d">게임을 직접 만들기 시작했어요. 가위바위보 시뮬레이터 RSP Sim을 만들었고, 지금은 중수 수준이에요.</div></div>
+        <span class="badge" data-i18n="badge.done">완료</span>
       </li>
       <li class="quest doing">
-        <span class="quest-no">Now</span>
-        <div><div class="quest-title">Learning Godot</div><div class="quest-desc">Picking up a new engine.</div></div>
-        <span class="badge">In progress</span>
+        <span class="quest-no" data-i18n="q.now">지금</span>
+        <div><div class="quest-title" data-i18n="q3.t">Godot 배우기</div><div class="quest-desc" data-i18n="q3.d">새로운 엔진을 배우고 있어요.</div></div>
+        <span class="badge" data-i18n="badge.doing">진행 중</span>
       </li>
       <li class="quest doing">
-        <span class="quest-no">Now</span>
-        <div><div class="quest-title">Vibe coding</div><div class="quest-desc">Building ideas fast with AI. Made Godot Hub, Swapeg, TubeGet and TubeGet Mobile.</div></div>
-        <span class="badge">In progress</span>
+        <span class="quest-no" data-i18n="q.now">지금</span>
+        <div><div class="quest-title" data-i18n="q4.t">바이브 코딩</div><div class="quest-desc" data-i18n="q4.d">AI와 함께 아이디어를 빠르게 만들어요. Godot Hub, Swapeg, TubeGet, TubeGet Mobile을 만들었어요.</div></div>
+        <span class="badge" data-i18n="badge.doing">진행 중</span>
       </li>
     </ol>
   </section>
@@ -469,80 +482,80 @@
   <!-- Projects -->
   <section id="projects">
     <p class="stage">PROJECTS</p>
-    <h2>Projects</h2>
+    <h2 data-i18n="projects.h2">작업물</h2>
     <div class="saves">
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon light"><img class="zoom" src="images/projects/rsp-sim.png" alt="RSP Sim icon"></div>
+          <div class="save-icon light"><img class="zoom" src="images/projects/rsp-sim.png" alt="RSP Sim"></div>
           <div>
-            <h3 class="save-name">RSP Sim<span class="kind game">Game</span></h3>
+            <h3 class="save-name">RSP Sim<span class="kind game" data-i18n="kind.game">게임</span></h3>
           </div>
         </div>
-        <p class="save-desc">A rock-paper-scissors simulator. Rocks, papers and scissors roam the screen, and when two collide, the loser turns into the winner. Watch to see who survives.</p>
-        <div class="chips"><span class="chip">GameMaker</span><span class="chip">Simulation</span><span class="chip">Made by hand</span></div>
+        <p class="save-desc" data-i18n="p.rsp">가위바위보 시뮬레이터. 가위·바위·보 개체들이 화면을 돌아다니다 부딪히면, 진 쪽이 이긴 쪽으로 바뀌어요. 마지막에 누가 살아남을지 지켜보는 게임이에요.</p>
+        <div class="chips"><span class="chip">GameMaker</span><span class="chip" data-i18n="chip.sim">시뮬레이션</span><span class="chip" data-i18n="chip.hand">직접 제작</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/RSP_sim" target="_blank" rel="noopener">▶ Check it out</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/RSP_sim" target="_blank" rel="noopener" data-i18n="btn.check">▶ 보러 가기</a>
         </div>
       </article>
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon"><img src="images/projects/godot-hub.svg" alt="Godot Hub icon"></div>
+          <div class="save-icon"><img src="images/projects/godot-hub.svg" alt="Godot Hub"></div>
           <div>
-            <h3 class="save-name">Godot Hub<span class="kind tool">App</span></h3>
+            <h3 class="save-name">Godot Hub<span class="kind tool" data-i18n="kind.app">프로그램</span></h3>
           </div>
         </div>
-        <p class="save-desc">A launcher that manages your Godot projects and editor versions in one place. Vibe-coded on the Godot engine.</p>
-        <div class="chips"><span class="chip">Vibe coding</span><span class="chip">Godot</span><span class="chip">GDScript</span><span class="chip">Windows</span><span class="chip">v0.2.3</span></div>
+        <p class="save-desc" data-i18n="p.godot">Godot 엔진 프로젝트와 에디터 버전을 한곳에서 관리하는 런처예요. Godot 엔진 위에서 바이브 코딩으로 만들었어요.</p>
+        <div class="chips"><span class="chip" data-i18n="chip.vibe">바이브 코딩</span><span class="chip">Godot</span><span class="chip">GDScript</span><span class="chip">Windows</span><span class="chip">v0.2.3</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/godot-hub/releases/latest" target="_blank" rel="noopener">Download</a>
-          <a class="btn" href="https://github.com/FORMAT-Hyun/godot-hub" target="_blank" rel="noopener">View code</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/godot-hub/releases/latest" target="_blank" rel="noopener" data-i18n="btn.download">다운로드</a>
+          <a class="btn" href="https://github.com/FORMAT-Hyun/godot-hub" target="_blank" rel="noopener" data-i18n="btn.code">코드 보기</a>
         </div>
       </article>
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon"><img src="images/projects/swapeg.png" alt="Swapeg icon"></div>
+          <div class="save-icon"><img src="images/projects/swapeg.png" alt="Swapeg"></div>
           <div>
-            <h3 class="save-name">Swapeg<span class="kind tool">App</span></h3>
+            <h3 class="save-name">Swapeg<span class="kind tool" data-i18n="kind.app">프로그램</span></h3>
           </div>
         </div>
-        <p class="save-desc">Just drop in your files to convert, trim, merge and resize videos, music and photos. Powered by FFmpeg, and it keeps the original quality.</p>
-        <div class="chips"><span class="chip">Vibe coding</span><span class="chip">Python</span><span class="chip">FFmpeg</span><span class="chip">Windows</span><span class="chip">v1.1.0</span></div>
+        <p class="save-desc" data-i18n="p.swapeg">파일을 끌어다 놓기만 하면 동영상·음악·사진을 변환하고, 자르고, 합치고, 크기도 바꿔 줘요. FFmpeg 기반이고 원본 화질을 그대로 지켜요.</p>
+        <div class="chips"><span class="chip" data-i18n="chip.vibe">바이브 코딩</span><span class="chip">Python</span><span class="chip">FFmpeg</span><span class="chip">Windows</span><span class="chip">v1.1.0</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/swapeg/releases/latest" target="_blank" rel="noopener">Download</a>
-          <a class="btn" href="https://github.com/FORMAT-Hyun/swapeg" target="_blank" rel="noopener">View code</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/swapeg/releases/latest" target="_blank" rel="noopener" data-i18n="btn.download">다운로드</a>
+          <a class="btn" href="https://github.com/FORMAT-Hyun/swapeg" target="_blank" rel="noopener" data-i18n="btn.code">코드 보기</a>
         </div>
       </article>
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon"><img src="images/projects/tubeget.png" alt="TubeGet icon"></div>
+          <div class="save-icon"><img src="images/projects/tubeget.png" alt="TubeGet"></div>
           <div>
-            <h3 class="save-name">TubeGet<span class="kind tool">App</span></h3>
+            <h3 class="save-name">TubeGet<span class="kind tool" data-i18n="kind.app">프로그램</span></h3>
           </div>
         </div>
-        <p class="save-desc">A desktop app that downloads YouTube videos and music from a pasted link. Pick the quality, format, subtitles and even whole playlists.</p>
-        <div class="chips"><span class="chip">Vibe coding</span><span class="chip">Python</span><span class="chip">PySide6</span><span class="chip">yt-dlp</span><span class="chip">v0.1.7</span></div>
+        <p class="save-desc" data-i18n="p.tubeget">링크만 붙여 넣으면 유튜브 영상과 음악을 내려받는 데스크톱 프로그램이에요. 화질, 형식, 자막, 재생 목록까지 고를 수 있어요.</p>
+        <div class="chips"><span class="chip" data-i18n="chip.vibe">바이브 코딩</span><span class="chip">Python</span><span class="chip">PySide6</span><span class="chip">yt-dlp</span><span class="chip">v0.1.7</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/TubeGet/releases/latest" target="_blank" rel="noopener">Download</a>
-          <a class="btn" href="https://github.com/FORMAT-Hyun/TubeGet" target="_blank" rel="noopener">View code</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/TubeGet/releases/latest" target="_blank" rel="noopener" data-i18n="btn.download">다운로드</a>
+          <a class="btn" href="https://github.com/FORMAT-Hyun/TubeGet" target="_blank" rel="noopener" data-i18n="btn.code">코드 보기</a>
         </div>
       </article>
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon"><img src="images/projects/tubeget.png" alt="TubeGet Mobile icon"></div>
+          <div class="save-icon"><img src="images/projects/tubeget.png" alt="TubeGet Mobile"></div>
           <div>
-            <h3 class="save-name">TubeGet Mobile<span class="kind tool">App</span></h3>
+            <h3 class="save-name">TubeGet Mobile<span class="kind tool" data-i18n="kind.app">프로그램</span></h3>
           </div>
         </div>
-        <p class="save-desc">The Android version of TubeGet. Tap Share in the YouTube app and it downloads right on your phone, no PC needed.</p>
-        <div class="chips"><span class="chip">Vibe coding</span><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">v0.1.7</span></div>
+        <p class="save-desc" data-i18n="p.mobile">TubeGet의 안드로이드 버전이에요. 유튜브 앱에서 공유 버튼만 누르면 PC 없이 폰에서 바로 받을 수 있어요.</p>
+        <div class="chips"><span class="chip" data-i18n="chip.vibe">바이브 코딩</span><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">v0.1.7</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/TubeGet-Mobile/releases/latest" target="_blank" rel="noopener">Download</a>
-          <a class="btn" href="https://github.com/FORMAT-Hyun/TubeGet-Mobile" target="_blank" rel="noopener">View code</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/TubeGet-Mobile/releases/latest" target="_blank" rel="noopener" data-i18n="btn.download">다운로드</a>
+          <a class="btn" href="https://github.com/FORMAT-Hyun/TubeGet-Mobile" target="_blank" rel="noopener" data-i18n="btn.code">코드 보기</a>
         </div>
       </article>
 
@@ -550,7 +563,7 @@
     <div class="more">
       <a class="btn" href="https://github.com/FORMAT-Hyun?tab=repositories" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        See everything on GitHub
+        <span data-i18n="projects.all">GitHub에서 전부 보기</span>
       </a>
     </div>
   </section>
@@ -558,7 +571,7 @@
   <!-- Contact -->
   <section id="contact">
     <p class="stage">CONTACT</p>
-    <h2>Contact</h2>
+    <h2 data-i18n="contact.h2">연락처</h2>
     <div class="contact">
       <a class="box" href="https://github.com/FORMAT-Hyun" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -580,7 +593,7 @@
 </main>
 
 <footer id="ending">
-  <p class="thanks">Thanks for visiting!</p>
+  <p class="thanks" data-i18n="footer.thanks">봐 주셔서 감사합니다!</p>
   <p class="copy">© <span id="year"></span> FORMAT_hyun</p>
   <p class="secret">↑ ↑ ↓ ↓ ← → ← → B A</p>
   <div class="track" aria-hidden="true">
@@ -590,6 +603,133 @@
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ── Language: Korean / English ── */
+  const TEXT = {
+    ko: {
+      "meta.description": "게임을 좋아하는 학생 개발자 FORMAT_hyun의 소개 페이지",
+      "start.aria": "시작 화면",
+      "start.alt": "FORMAT_hyun 캐릭터",
+      "start.sub": "게임을 좋아하는 학생 개발자",
+      "start.enter": "▶ 들어가기",
+      "start.hint": "클릭하거나 아무 키나 누르세요",
+      "nav.about": "소개", "nav.skills": "기술", "nav.story": "입문기", "nav.projects": "작업물", "nav.contact": "연락",
+      "hero.hello": "안녕하세요, 저는",
+      "hero.suffix": "이에요",
+      "hero.tagline": "게임을 좋아하는 학생 개발자예요.",
+      "hero.projects": "▶ 작업물 보기",
+      "hero.contact": "연락하기",
+      "hero.avatarAria": "캐릭터 점프시키기",
+      "hero.avatarAlt": "FORMAT_hyun 캐릭터: 민트색 네모 얼굴에 38번 초록 티셔츠",
+      "hero.hint": "▲ 눌러 보세요!",
+      "about.h2": "소개",
+      "about.name": "이름",
+      "about.line": "한 줄 소개", "about.lineVal": "게임을 좋아하는 학생 개발자",
+      "about.tool": "주로 쓰는 툴", "about.toolVal": "GameMaker (중1부터)",
+      "about.color": "좋아하는 색", "about.colorVal": "민트색",
+      "about.start": "코딩 시작", "about.startVal": "초등학교 1학년, 엔트리",
+      "about.interests": "관심사",
+      "int.make": "게임 만들기", "int.makeD": "상상을 플레이 가능하게",
+      "int.play": "게임 하기", "int.playD": "만드는 만큼 즐기기",
+      "int.pc": "컴퓨터", "int.pcD": "만지고 알아보기",
+      "int.vibe": "바이브 코딩", "int.vibeD": "AI와 빠르게 만들기",
+      "skills.h2": "기술",
+      "skills.gmLevel": "중수",
+      "skills.gmNote": "중학교 1학년 때부터 써 온 주력 툴. 혼자서 게임 하나를 처음부터 끝까지 만들 수 있어요.",
+      "skills.godotLevel": "배우는 중",
+      "skills.godotNote": "지금 열심히 배우고 있어요.",
+      "story.h2": "코딩 입문기",
+      "story.body": '제가 코딩을 시작한 건 <strong>초등학교 1학년</strong> 때예요. 방과 후 수업으로 <strong>엔트리</strong> 프로그래밍을 처음 해 봤는데, 그게 너무 재밌었어요. 그때부터 계속 이것저것 만들다 보니… <span class="quote">"이 지경까지 와 버렸습니다."</span>',
+      "q1.no": "초등학교 1학년", "q1.t": "엔트리 방과 후 수업", "q1.d": "방과 후 수업에서 처음 코딩을 해 봤는데 너무 재밌었어요.",
+      "q2.no": "중학교 1학년", "q2.t": "GameMaker로 게임 만들기", "q2.d": "게임을 직접 만들기 시작했어요. 가위바위보 시뮬레이터 RSP Sim을 만들었고, 지금은 중수 수준이에요.",
+      "q.now": "지금",
+      "q3.t": "Godot 배우기", "q3.d": "새로운 엔진을 배우고 있어요.",
+      "q4.t": "바이브 코딩", "q4.d": "AI와 함께 아이디어를 빠르게 만들어요. Godot Hub, Swapeg, TubeGet, TubeGet Mobile을 만들었어요.",
+      "badge.done": "완료", "badge.doing": "진행 중",
+      "projects.h2": "작업물",
+      "kind.game": "게임", "kind.app": "프로그램",
+      "chip.sim": "시뮬레이션", "chip.hand": "직접 제작", "chip.vibe": "바이브 코딩",
+      "btn.check": "▶ 보러 가기", "btn.download": "다운로드", "btn.code": "코드 보기",
+      "p.rsp": "가위바위보 시뮬레이터. 가위·바위·보 개체들이 화면을 돌아다니다 부딪히면, 진 쪽이 이긴 쪽으로 바뀌어요. 마지막에 누가 살아남을지 지켜보는 게임이에요.",
+      "p.godot": "Godot 엔진 프로젝트와 에디터 버전을 한곳에서 관리하는 런처예요. Godot 엔진 위에서 바이브 코딩으로 만들었어요.",
+      "p.swapeg": "파일을 끌어다 놓기만 하면 동영상·음악·사진을 변환하고, 자르고, 합치고, 크기도 바꿔 줘요. FFmpeg 기반이고 원본 화질을 그대로 지켜요.",
+      "p.tubeget": "링크만 붙여 넣으면 유튜브 영상과 음악을 내려받는 데스크톱 프로그램이에요. 화질, 형식, 자막, 재생 목록까지 고를 수 있어요.",
+      "p.mobile": "TubeGet의 안드로이드 버전이에요. 유튜브 앱에서 공유 버튼만 누르면 PC 없이 폰에서 바로 받을 수 있어요.",
+      "projects.all": "GitHub에서 전부 보기",
+      "contact.h2": "연락처",
+      "footer.thanks": "봐 주셔서 감사합니다!"
+    },
+    en: {
+      "meta.description": "FORMAT_hyun, a student developer who loves games.",
+      "start.aria": "Start screen",
+      "start.alt": "FORMAT_hyun character",
+      "start.sub": "A student developer who loves games",
+      "start.enter": "▶ Enter",
+      "start.hint": "Click or press any key",
+      "nav.about": "About", "nav.skills": "Skills", "nav.story": "Story", "nav.projects": "Projects", "nav.contact": "Contact",
+      "hero.hello": "Hi, I'm",
+      "hero.suffix": "",
+      "hero.tagline": "A student developer who loves games.",
+      "hero.projects": "▶ See my projects",
+      "hero.contact": "Contact me",
+      "hero.avatarAria": "Make the character jump",
+      "hero.avatarAlt": "FORMAT_hyun character: a mint square face and a green #38 shirt",
+      "hero.hint": "▲ Tap me!",
+      "about.h2": "About me",
+      "about.name": "Name",
+      "about.line": "In a line", "about.lineVal": "Student developer who loves games",
+      "about.tool": "Main tool", "about.toolVal": "GameMaker (since 7th grade)",
+      "about.color": "Favorite color", "about.colorVal": "Mint",
+      "about.start": "Started coding", "about.startVal": "1st grade, with Entry",
+      "about.interests": "Interests",
+      "int.make": "Making games", "int.makeD": "Turning ideas into play",
+      "int.play": "Playing games", "int.playD": "As much as I make them",
+      "int.pc": "Computers", "int.pcD": "Tinkering and exploring",
+      "int.vibe": "Vibe coding", "int.vibeD": "Building fast with AI",
+      "skills.h2": "Skills",
+      "skills.gmLevel": "Intermediate",
+      "skills.gmNote": "My main tool since 7th grade. I can build a whole game on my own, start to finish.",
+      "skills.godotLevel": "Learning",
+      "skills.godotNote": "I'm learning it right now.",
+      "story.h2": "How I got into coding",
+      "story.body": 'I started coding in <strong>1st grade</strong>. I tried <strong>Entry</strong> programming in an after-school class, and it was so much fun. I kept making things ever since, and… <span class="quote">"…now look where I\'ve ended up."</span>',
+      "q1.no": "1st grade", "q1.t": "Entry after-school class", "q1.d": "Tried coding for the first time and loved it.",
+      "q2.no": "7th grade", "q2.t": "Making games with GameMaker", "q2.d": "Started making my own games. Built RSP Sim, a rock-paper-scissors simulator, and I'm now at an intermediate level.",
+      "q.now": "Now",
+      "q3.t": "Learning Godot", "q3.d": "Picking up a new engine.",
+      "q4.t": "Vibe coding", "q4.d": "Building ideas fast with AI. Made Godot Hub, Swapeg, TubeGet and TubeGet Mobile.",
+      "badge.done": "Done", "badge.doing": "In progress",
+      "projects.h2": "Projects",
+      "kind.game": "Game", "kind.app": "App",
+      "chip.sim": "Simulation", "chip.hand": "Made by hand", "chip.vibe": "Vibe coding",
+      "btn.check": "▶ Check it out", "btn.download": "Download", "btn.code": "View code",
+      "p.rsp": "A rock-paper-scissors simulator. Rocks, papers and scissors roam the screen, and when two collide, the loser turns into the winner. Watch to see who survives.",
+      "p.godot": "A launcher that manages your Godot projects and editor versions in one place. Vibe-coded on the Godot engine.",
+      "p.swapeg": "Just drop in your files to convert, trim, merge and resize videos, music and photos. Powered by FFmpeg, and it keeps the original quality.",
+      "p.tubeget": "A desktop app that downloads YouTube videos and music from a pasted link. Pick the quality, format, subtitles and even whole playlists.",
+      "p.mobile": "The Android version of TubeGet. Tap Share in the YouTube app and it downloads right on your phone, no PC needed.",
+      "projects.all": "See everything on GitHub",
+      "contact.h2": "Contact",
+      "footer.thanks": "Thanks for visiting!"
+    }
+  };
+
+  function setLang(lang) {
+    const t = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.querySelector('meta[name="description"]').content = t["meta.description"];
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t[el.dataset.i18nHtml]; });
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t[el.dataset.i18nAlt]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t[el.dataset.i18nAria]); });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (!TEXT[saved]) saved = (navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en";
+  setLang(saved);
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
   /* ── Start screen ── */
   const start = document.getElementById("start");

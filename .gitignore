@@ -1,5 +1,5 @@
-# 로컬 미리보기 설정
+# Local preview settings
 .claude/
 
-# 사이트에서 쓰지 않는 원본 이미지 (배경을 지운 character-run-cutout.png를 사용)
+# Original image not used by the site (it uses character-run-cutout.png, with the background removed)
 images/character-run.png

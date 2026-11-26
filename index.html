@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FORMAT_hyun</title>
-<meta name="description" content="게임을 좋아하는 학생 개발자 FORMAT_hyun의 소개 페이지">
+<meta name="description" content="FORMAT_hyun, a student developer who loves games.">
 <link rel="icon" href="images/character.webp" type="image/webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <style>
   :root {
-    /* 캐릭터 색: 민트 얼굴, 초록 티셔츠, 파란 바지, 노란 배경 */
+    /* Character colors: mint face, green shirt, blue pants, yellow background */
     --bg: #0c1716;
     --panel: #12221f;
     --panel-2: #183330;
@@ -40,7 +40,7 @@
   button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
   .pixel { font-family: var(--pixel); }
 
-  /* ───────── 시작 화면 ───────── */
+  /* ───────── Start screen ───────── */
   #start {
     position: fixed; inset: 0; z-index: 100;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -79,7 +79,7 @@
     50% { transform: translateY(-12px); }
   }
 
-  /* ───────── 상단 HUD ───────── */
+  /* ───────── Top bar ───────── */
   nav {
     position: sticky; top: 0; z-index: 20;
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -116,7 +116,7 @@
     margin: 4px 0 22px;
   }
 
-  /* 공통 픽셀 박스 */
+  /* Shared pixel box */
   .box {
     background: var(--panel);
     border: 3px solid var(--line);
@@ -137,11 +137,10 @@
   .btn.primary { background: var(--mint); color: #062420; border-color: #04463a; }
   .btn svg { width: 18px; height: 18px; }
 
-  /* ───────── 첫 화면 ───────── */
+  /* ───────── Hero ───────── */
   .hero { padding-top: 70px; display: flex; align-items: center; gap: 48px; }
   .hero-text { flex: 1; min-width: 0; }
   .hello { font-size: 20px; margin-bottom: 10px; }
-  .name-suffix { display: inline-block; white-space: nowrap; font-size: 20px; font-weight: normal; text-shadow: none; margin-left: 8px; }
   .name {
     font-family: var(--pixel);
     font-size: clamp(38px, 8vw, 66px);
@@ -181,7 +180,7 @@
   .avatar-hint { font-family: var(--pixel); font-size: 12px; color: var(--yellow); animation: blink 1.4s steps(1) infinite; }
 
 
-  /* ───────── 캐릭터 정보 ───────── */
+  /* ───────── About ───────── */
   .status { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .status-table { width: 100%; border-collapse: collapse; }
   .status-table th, .status-table td { text-align: left; padding: 9px 0; border-bottom: 2px dashed var(--line); vertical-align: top; }
@@ -203,7 +202,7 @@
   .slot .title { font-weight: 700; font-size: 15px; margin-top: 4px; }
   .slot .desc { color: var(--muted); font-size: 12.5px; }
 
-  /* ───────── 스킬 ───────── */
+  /* ───────── Skills ───────── */
   .skills { display: grid; gap: 16px; }
   .skill-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 10px; }
   .skill-name { font-weight: 800; font-size: 19px; }
@@ -216,7 +215,7 @@
   }
   .skill-note { color: var(--muted); font-size: 14px; margin-top: 10px; }
 
-  /* ───────── 퀘스트 로그 ───────── */
+  /* ───────── Story timeline ───────── */
   .story { font-size: 17px; margin-bottom: 18px; }
   .story strong { color: var(--mint); }
   .story .quote {
@@ -246,7 +245,7 @@
   .doing .badge { color: var(--yellow); }
   .locked .badge { color: var(--muted); }
 
-  /* ───────── 작업물 ───────── */
+  /* ───────── Projects ───────── */
   .saves { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
   .save { display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .15s; }
   .save:hover { border-color: var(--mint); transform: translateY(-3px); }
@@ -272,7 +271,7 @@
   .save-links .btn { padding: 8px 14px; font-size: 12px; }
   .more { margin-top: 18px; text-align: center; }
 
-  /* ───────── 연락 ───────── */
+  /* ───────── Contact ───────── */
   .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
   .contact a.box { display: flex; align-items: center; gap: 14px; transition: border-color .2s, transform .08s, box-shadow .08s; }
   .contact a.box:hover { border-color: var(--mint); }
@@ -281,7 +280,7 @@
   .contact .label { font-family: var(--pixel); font-size: 12px; color: var(--muted); }
   .contact .value { font-weight: 600; word-break: break-all; }
 
-  /* ───────── 엔딩 + 달리는 캐릭터 ───────── */
+  /* ───────── Footer + running character ───────── */
   footer { margin-top: 100px; text-align: center; }
   .thanks { font-family: var(--pixel); font-size: 22px; color: var(--mint); }
   .copy { font-family: var(--pixel); font-size: 12px; color: var(--muted); margin-top: 6px; }
@@ -324,7 +323,6 @@
     .hero { padding-top: 40px; flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
     .avatar { width: 160px; height: 160px; }
     .name { font-size: 30px; }
-    .name-suffix { font-size: 17px; margin-left: 5px; }
     .status { grid-template-columns: 1fr; }
     .quest { grid-template-columns: 1fr auto; }
     .quest-no { grid-column: 1 / -1; }
@@ -338,24 +336,24 @@
 </head>
 <body id="top" class="locked">
 
-<!-- ───────── 시작 화면 ───────── -->
-<div id="start" role="dialog" aria-label="시작 화면">
-  <img src="images/character.webp" alt="FORMAT_hyun 캐릭터">
+<!-- ───────── Start screen ───────── -->
+<div id="start" role="dialog" aria-label="Start screen">
+  <img src="images/character.webp" alt="FORMAT_hyun character">
   <div class="title">FORMAT_hyun</div>
-  <div class="sub">게임을 좋아하는 학생 개발자</div>
-  <button class="press" id="pressStart">▶ 들어가기</button>
-  <div class="hint">클릭하거나 아무 키나 누르세요</div>
+  <div class="sub">A student developer who loves games</div>
+  <button class="press" id="pressStart">▶ Enter</button>
+  <div class="hint">Click or press any key</div>
 </div>
 
 <!-- ───────── HUD ───────── -->
 <nav>
   <a href="#top" class="logo">FORMAT_hyun</a>
   <ul>
-    <li><a href="#status">소개</a></li>
-    <li><a href="#skills">기술</a></li>
-    <li><a href="#quest">입문기</a></li>
-    <li><a href="#projects">작업물</a></li>
-    <li><a href="#contact">연락</a></li>
+    <li><a href="#status">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#quest">Story</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 <div class="exp" aria-hidden="true">
@@ -365,186 +363,186 @@
 
 <main>
 
-  <!-- 첫 화면 -->
+  <!-- Hero -->
   <section class="hero">
     <div class="hero-text">
-      <p class="hello">안녕하세요, 저는</p>
-      <h1 class="name">FORMAT_hyun<span class="name-suffix">이에요<span class="cursor"></span></span></h1>
-      <p class="tagline">게임을 좋아하는 학생 개발자예요.</p>
+      <p class="hello">Hi, I'm</p>
+      <h1 class="name">FORMAT_hyun<span class="cursor"></span></h1>
+      <p class="tagline">A student developer who loves games.</p>
       <div class="hero-buttons">
-        <a class="btn primary" href="#projects">▶ 작업물 보기</a>
-        <a class="btn" href="#contact">연락하기</a>
+        <a class="btn primary" href="#projects">▶ See my projects</a>
+        <a class="btn" href="#contact">Contact me</a>
       </div>
     </div>
     <div class="avatar-wrap">
-      <button class="avatar-btn" id="avatarBtn" aria-label="캐릭터 점프시키기">
-        <img class="avatar" src="images/character.webp" alt="FORMAT_hyun 캐릭터: 민트색 네모 얼굴에 38번 초록 티셔츠">
+      <button class="avatar-btn" id="avatarBtn" aria-label="Make the character jump">
+        <img class="avatar" src="images/character.webp" alt="FORMAT_hyun character: a mint square face and a green #38 shirt">
       </button>
-      <span class="avatar-hint">▲ 눌러 보세요!</span>
+      <span class="avatar-hint">▲ Tap me!</span>
     </div>
   </section>
 
-  <!-- 소개 -->
+  <!-- About -->
   <section id="status">
     <p class="stage">ABOUT</p>
-    <h2>소개</h2>
+    <h2>About me</h2>
     <div class="status">
       <div class="box">
         <table class="status-table">
-          <tr><th>이름</th><td><strong>FORMAT_hyun</strong></td></tr>
-          <tr><th>한 줄 소개</th><td>게임을 좋아하는 학생 개발자</td></tr>
-          <tr><th>주로 쓰는 툴</th><td>GameMaker (중1부터)</td></tr>
-          <tr><th>좋아하는 색</th><td><span class="mint-chip"></span>민트색</td></tr>
-          <tr><th>코딩 시작</th><td>초등학교 1학년, 엔트리</td></tr>
+          <tr><th>Name</th><td><strong>FORMAT_hyun</strong></td></tr>
+          <tr><th>In a line</th><td>Student developer who loves games</td></tr>
+          <tr><th>Main tool</th><td>GameMaker (since 7th grade)</td></tr>
+          <tr><th>Favorite color</th><td><span class="mint-chip"></span>Mint</td></tr>
+          <tr><th>Started coding</th><td>1st grade, with Entry</td></tr>
         </table>
       </div>
       <div class="box">
-        <p class="inv-title">관심사</p>
+        <p class="inv-title">Interests</p>
         <div class="inventory">
-          <div class="slot"><img class="icon" src="images/icons/make.svg" alt=""><div class="title">게임 만들기</div><div class="desc">상상을 플레이 가능하게</div></div>
-          <div class="slot"><img class="icon" src="images/icons/play.svg" alt=""><div class="title">게임 하기</div><div class="desc">만드는 만큼 즐기기</div></div>
-          <div class="slot"><img class="icon" src="images/icons/computer.svg" alt=""><div class="title">컴퓨터</div><div class="desc">만지고 알아보기</div></div>
-          <div class="slot"><img class="icon" src="images/icons/vibe.svg" alt=""><div class="title">바이브 코딩</div><div class="desc">AI와 빠르게 만들기</div></div>
+          <div class="slot"><img class="icon" src="images/icons/make.svg" alt=""><div class="title">Making games</div><div class="desc">Turning ideas into play</div></div>
+          <div class="slot"><img class="icon" src="images/icons/play.svg" alt=""><div class="title">Playing games</div><div class="desc">As much as I make them</div></div>
+          <div class="slot"><img class="icon" src="images/icons/computer.svg" alt=""><div class="title">Computers</div><div class="desc">Tinkering and exploring</div></div>
+          <div class="slot"><img class="icon" src="images/icons/vibe.svg" alt=""><div class="title">Vibe coding</div><div class="desc">Building fast with AI</div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 기술 -->
+  <!-- Skills -->
   <section id="skills">
     <p class="stage">SKILLS</p>
-    <h2>기술</h2>
+    <h2>Skills</h2>
     <div class="skills">
       <div class="box">
         <div class="skill-head">
           <span class="skill-name">GameMaker</span>
-          <span class="skill-level">중수</span>
+          <span class="skill-level">Intermediate</span>
         </div>
         <div class="bar"><span style="--c: var(--mint)" data-width="65%"></span></div>
-        <p class="skill-note">중학교 1학년 때부터 써 온 주력 툴. 혼자서 게임 하나를 처음부터 끝까지 만들 수 있어요.</p>
+        <p class="skill-note">My main tool since 7th grade. I can build a whole game on my own, start to finish.</p>
       </div>
       <div class="box">
         <div class="skill-head">
           <span class="skill-name">Godot</span>
-          <span class="skill-level">배우는 중</span>
+          <span class="skill-level">Learning</span>
         </div>
         <div class="bar"><span style="--c: var(--blue)" data-width="25%"></span></div>
-        <p class="skill-note">지금 열심히 배우고 있어요.</p>
+        <p class="skill-note">I'm learning it right now.</p>
       </div>
     </div>
   </section>
 
-  <!-- 코딩 입문기 -->
+  <!-- Story -->
   <section id="quest">
     <p class="stage">STORY</p>
-    <h2>코딩 입문기</h2>
+    <h2>How I got into coding</h2>
     <div class="box story">
-      <p>제가 코딩을 시작한 건 <strong>초등학교 1학년</strong> 때예요.
-      방과 후 수업으로 <strong>엔트리</strong> 프로그래밍을 처음 해 봤는데, 그게 너무 재밌었어요.
-      그때부터 계속 이것저것 만들다 보니…
-      <span class="quote">"이 지경까지 와 버렸습니다."</span></p>
+      <p>I started coding in <strong>1st grade</strong>.
+      I tried <strong>Entry</strong> programming in an after-school class, and it was so much fun.
+      I kept making things ever since, and…
+      <span class="quote">"…now look where I've ended up."</span></p>
     </div>
     <ol class="quests">
       <li class="quest clear">
-        <span class="quest-no">초등학교 1학년</span>
-        <div><div class="quest-title">엔트리 방과 후 수업</div><div class="quest-desc">방과 후 수업에서 처음 코딩을 해 봤는데 너무 재밌었어요.</div></div>
-        <span class="badge">완료</span>
+        <span class="quest-no">1st grade</span>
+        <div><div class="quest-title">Entry after-school class</div><div class="quest-desc">Tried coding for the first time and loved it.</div></div>
+        <span class="badge">Done</span>
       </li>
       <li class="quest clear">
-        <span class="quest-no">중학교 1학년</span>
-        <div><div class="quest-title">GameMaker로 게임 만들기</div><div class="quest-desc">게임을 직접 만들기 시작했어요. 가위바위보 시뮬레이터 RSP Sim을 만들었고, 지금은 중수 수준이에요.</div></div>
-        <span class="badge">완료</span>
+        <span class="quest-no">7th grade</span>
+        <div><div class="quest-title">Making games with GameMaker</div><div class="quest-desc">Started making my own games. Built RSP Sim, a rock-paper-scissors simulator, and I'm now at an intermediate level.</div></div>
+        <span class="badge">Done</span>
       </li>
       <li class="quest doing">
-        <span class="quest-no">지금</span>
-        <div><div class="quest-title">Godot 배우기</div><div class="quest-desc">새로운 엔진을 배우고 있어요.</div></div>
-        <span class="badge">진행 중</span>
+        <span class="quest-no">Now</span>
+        <div><div class="quest-title">Learning Godot</div><div class="quest-desc">Picking up a new engine.</div></div>
+        <span class="badge">In progress</span>
       </li>
       <li class="quest doing">
-        <span class="quest-no">지금</span>
-        <div><div class="quest-title">바이브 코딩</div><div class="quest-desc">AI와 함께 아이디어를 빠르게 만들어요. Godot Hub, Swapeg, TubeGet, TubeGet Mobile을 만들었어요.</div></div>
-        <span class="badge">진행 중</span>
+        <span class="quest-no">Now</span>
+        <div><div class="quest-title">Vibe coding</div><div class="quest-desc">Building ideas fast with AI. Made Godot Hub, Swapeg, TubeGet and TubeGet Mobile.</div></div>
+        <span class="badge">In progress</span>
       </li>
     </ol>
   </section>
 
-  <!-- 작업물 -->
+  <!-- Projects -->
   <section id="projects">
     <p class="stage">PROJECTS</p>
-    <h2>작업물</h2>
+    <h2>Projects</h2>
     <div class="saves">
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon light"><img class="zoom" src="images/projects/rsp-sim.png" alt="RSP Sim 아이콘"></div>
+          <div class="save-icon light"><img class="zoom" src="images/projects/rsp-sim.png" alt="RSP Sim icon"></div>
           <div>
-            <h3 class="save-name">RSP Sim<span class="kind game">게임</span></h3>
+            <h3 class="save-name">RSP Sim<span class="kind game">Game</span></h3>
           </div>
         </div>
-        <p class="save-desc">가위바위보 시뮬레이터. 가위·바위·보 개체들이 화면을 돌아다니다 부딪히면, 진 쪽이 이긴 쪽으로 바뀌어요. 마지막에 누가 살아남을지 지켜보는 게임이에요.</p>
-        <div class="chips"><span class="chip">GameMaker</span><span class="chip">시뮬레이션</span><span class="chip">직접 제작</span></div>
+        <p class="save-desc">A rock-paper-scissors simulator. Rocks, papers and scissors roam the screen, and when two collide, the loser turns into the winner. Watch to see who survives.</p>
+        <div class="chips"><span class="chip">GameMaker</span><span class="chip">Simulation</span><span class="chip">Made by hand</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/RSP_sim" target="_blank" rel="noopener">▶ 보러 가기</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/RSP_sim" target="_blank" rel="noopener">▶ Check it out</a>
         </div>
       </article>
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon"><img src="images/projects/godot-hub.svg" alt="Godot Hub 아이콘"></div>
+          <div class="save-icon"><img src="images/projects/godot-hub.svg" alt="Godot Hub icon"></div>
           <div>
-            <h3 class="save-name">Godot Hub<span class="kind tool">프로그램</span></h3>
+            <h3 class="save-name">Godot Hub<span class="kind tool">App</span></h3>
           </div>
         </div>
-        <p class="save-desc">Godot 엔진 프로젝트와 에디터 버전을 한곳에서 관리하는 런처예요. Godot 엔진 위에서 바이브 코딩으로 만들었어요.</p>
-        <div class="chips"><span class="chip">바이브 코딩</span><span class="chip">Godot</span><span class="chip">GDScript</span><span class="chip">Windows</span><span class="chip">v0.2.3</span></div>
+        <p class="save-desc">A launcher that manages your Godot projects and editor versions in one place. Vibe-coded on the Godot engine.</p>
+        <div class="chips"><span class="chip">Vibe coding</span><span class="chip">Godot</span><span class="chip">GDScript</span><span class="chip">Windows</span><span class="chip">v0.2.3</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/godot-hub/releases/latest" target="_blank" rel="noopener">다운로드</a>
-          <a class="btn" href="https://github.com/FORMAT-Hyun/godot-hub" target="_blank" rel="noopener">코드 보기</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/godot-hub/releases/latest" target="_blank" rel="noopener">Download</a>
+          <a class="btn" href="https://github.com/FORMAT-Hyun/godot-hub" target="_blank" rel="noopener">View code</a>
         </div>
       </article>
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon"><img src="images/projects/swapeg.png" alt="Swapeg 아이콘"></div>
+          <div class="save-icon"><img src="images/projects/swapeg.png" alt="Swapeg icon"></div>
           <div>
-            <h3 class="save-name">Swapeg<span class="kind tool">프로그램</span></h3>
+            <h3 class="save-name">Swapeg<span class="kind tool">App</span></h3>
           </div>
         </div>
-        <p class="save-desc">파일을 끌어다 놓기만 하면 동영상·음악·사진을 변환하고, 자르고, 합치고, 크기도 바꿔 줘요. FFmpeg 기반이고 원본 화질을 그대로 지켜요.</p>
-        <div class="chips"><span class="chip">바이브 코딩</span><span class="chip">Python</span><span class="chip">FFmpeg</span><span class="chip">Windows</span><span class="chip">v1.1.0</span></div>
+        <p class="save-desc">Just drop in your files to convert, trim, merge and resize videos, music and photos. Powered by FFmpeg, and it keeps the original quality.</p>
+        <div class="chips"><span class="chip">Vibe coding</span><span class="chip">Python</span><span class="chip">FFmpeg</span><span class="chip">Windows</span><span class="chip">v1.1.0</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/swapeg/releases/latest" target="_blank" rel="noopener">다운로드</a>
-          <a class="btn" href="https://github.com/FORMAT-Hyun/swapeg" target="_blank" rel="noopener">코드 보기</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/swapeg/releases/latest" target="_blank" rel="noopener">Download</a>
+          <a class="btn" href="https://github.com/FORMAT-Hyun/swapeg" target="_blank" rel="noopener">View code</a>
         </div>
       </article>
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon"><img src="images/projects/tubeget.png" alt="TubeGet 아이콘"></div>
+          <div class="save-icon"><img src="images/projects/tubeget.png" alt="TubeGet icon"></div>
           <div>
-            <h3 class="save-name">TubeGet<span class="kind tool">프로그램</span></h3>
+            <h3 class="save-name">TubeGet<span class="kind tool">App</span></h3>
           </div>
         </div>
-        <p class="save-desc">링크만 붙여 넣으면 유튜브 영상과 음악을 내려받는 데스크톱 프로그램이에요. 화질, 형식, 자막, 재생 목록까지 고를 수 있어요.</p>
-        <div class="chips"><span class="chip">바이브 코딩</span><span class="chip">Python</span><span class="chip">PySide6</span><span class="chip">yt-dlp</span><span class="chip">v0.1.7</span></div>
+        <p class="save-desc">A desktop app that downloads YouTube videos and music from a pasted link. Pick the quality, format, subtitles and even whole playlists.</p>
+        <div class="chips"><span class="chip">Vibe coding</span><span class="chip">Python</span><span class="chip">PySide6</span><span class="chip">yt-dlp</span><span class="chip">v0.1.7</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/TubeGet/releases/latest" target="_blank" rel="noopener">다운로드</a>
-          <a class="btn" href="https://github.com/FORMAT-Hyun/TubeGet" target="_blank" rel="noopener">코드 보기</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/TubeGet/releases/latest" target="_blank" rel="noopener">Download</a>
+          <a class="btn" href="https://github.com/FORMAT-Hyun/TubeGet" target="_blank" rel="noopener">View code</a>
         </div>
       </article>
 
       <article class="box save">
         <div class="save-top">
-          <div class="save-icon"><img src="images/projects/tubeget.png" alt="TubeGet Mobile 아이콘"></div>
+          <div class="save-icon"><img src="images/projects/tubeget.png" alt="TubeGet Mobile icon"></div>
           <div>
-            <h3 class="save-name">TubeGet Mobile<span class="kind tool">프로그램</span></h3>
+            <h3 class="save-name">TubeGet Mobile<span class="kind tool">App</span></h3>
           </div>
         </div>
-        <p class="save-desc">TubeGet의 안드로이드 버전이에요. 유튜브 앱에서 공유 버튼만 누르면 PC 없이 폰에서 바로 받을 수 있어요.</p>
-        <div class="chips"><span class="chip">바이브 코딩</span><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">v0.1.7</span></div>
+        <p class="save-desc">The Android version of TubeGet. Tap Share in the YouTube app and it downloads right on your phone, no PC needed.</p>
+        <div class="chips"><span class="chip">Vibe coding</span><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">v0.1.7</span></div>
         <div class="save-links">
-          <a class="btn primary" href="https://github.com/FORMAT-Hyun/TubeGet-Mobile/releases/latest" target="_blank" rel="noopener">다운로드</a>
-          <a class="btn" href="https://github.com/FORMAT-Hyun/TubeGet-Mobile" target="_blank" rel="noopener">코드 보기</a>
+          <a class="btn primary" href="https://github.com/FORMAT-Hyun/TubeGet-Mobile/releases/latest" target="_blank" rel="noopener">Download</a>
+          <a class="btn" href="https://github.com/FORMAT-Hyun/TubeGet-Mobile" target="_blank" rel="noopener">View code</a>
         </div>
       </article>
 
@@ -552,15 +550,15 @@
     <div class="more">
       <a class="btn" href="https://github.com/FORMAT-Hyun?tab=repositories" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        GitHub에서 전부 보기
+        See everything on GitHub
       </a>
     </div>
   </section>
 
-  <!-- 연락처 -->
+  <!-- Contact -->
   <section id="contact">
     <p class="stage">CONTACT</p>
-    <h2>연락처</h2>
+    <h2>Contact</h2>
     <div class="contact">
       <a class="box" href="https://github.com/FORMAT-Hyun" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -582,7 +580,7 @@
 </main>
 
 <footer id="ending">
-  <p class="thanks">봐 주셔서 감사합니다!</p>
+  <p class="thanks">Thanks for visiting!</p>
   <p class="copy">© <span id="year"></span> FORMAT_hyun</p>
   <p class="secret">↑ ↑ ↓ ↓ ← → ← → B A</p>
   <div class="track" aria-hidden="true">
@@ -593,7 +591,7 @@
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ── 시작 화면 ── */
+  /* ── Start screen ── */
   const start = document.getElementById("start");
   function startGame() {
     if (start.classList.contains("hide")) return;
@@ -609,15 +607,15 @@
     document.getElementById("pressStart").focus();
   }
 
-  /* ── 캐릭터 누르면 점프 ── */
+  /* ── Tap the character to jump ── */
   const avatarBtn = document.getElementById("avatarBtn");
   avatarBtn.addEventListener("click", () => {
     avatarBtn.classList.remove("jump");
-    void avatarBtn.offsetWidth; // 애니메이션 다시 시작
+    void avatarBtn.offsetWidth; // restart the animation
     avatarBtn.classList.add("jump");
   });
 
-  /* ── 진행 바: 스크롤 진행도 ── */
+  /* ── Progress bar: how far you have scrolled ── */
   const expFill = document.getElementById("expFill");
   const expLabel = document.getElementById("expLabel");
   function updateExp() {
@@ -629,7 +627,7 @@
   addEventListener("scroll", updateExp, { passive: true });
   updateExp();
 
-  /* ── 화면에 보이면: 스킬 바 채우기 ── */
+  /* ── Fill the skill bars when they come into view ── */
   const seen = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -639,7 +637,7 @@
   }, { threshold: 0.3 });
   document.querySelectorAll(".bar span").forEach((b) => seen.observe(b));
 
-  /* ── 비밀: 코나미 코드 ── */
+  /* ── Secret: Konami code ── */
   const code = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
   let pos = 0;
   addEventListener("keydown", (e) => {

@@ -1,10 +1,10 @@
 # FORMAT_hyun
 
-게임을 좋아하는 학생 개발자 FORMAT_hyun의 소개 사이트예요.
+The personal intro site of FORMAT_hyun, a student developer who loves games.
 
-사이트 주소: **https://format-hyun.github.io**
+Live site: **https://format-hyun.github.io**
 
-- `index.html`: 사이트 전체 (HTML, CSS, JS 한 파일)
-- `images/`: 캐릭터 그림, 작업물 아이콘, 픽셀 아트 아이콘
+- `index.html`: the whole site (HTML, CSS and JS in one file)
+- `images/`: character art, project icons and pixel-art icons
 
-글꼴은 [갈무리(Galmuri)](https://github.com/quiple/galmuri)를 써요.
+The site uses the [Galmuri](https://github.com/quiple/galmuri) font.
